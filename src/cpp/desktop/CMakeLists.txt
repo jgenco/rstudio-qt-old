@@ -13,7 +13,7 @@
 #
 #
 
-cmake_minimum_required(VERSION 3.6.3)
+cmake_minimum_required(VERSION 3.6.3...3.10)
 
 project(DESKTOP)
 
@@ -311,10 +311,10 @@ if(NOT RSTUDIO_ELECTRON)
       configure_file (${CMAKE_CURRENT_SOURCE_DIR}/rstudio.rc.in
                      ${CMAKE_CURRENT_BINARY_DIR}/rstudio.rc)
 
-      configure_file (${CMAKE_CURRENT_SOURCE_DIR}/RStudio.ico
+      configure_file (${CMAKE_CURRENT_SOURCE_DIR}/../../node/desktop/resources/icons/RStudio.ico
                      ${CMAKE_CURRENT_BINARY_DIR}/RStudio.ico COPYONLY)
 
-      configure_file (${CMAKE_CURRENT_SOURCE_DIR}/RProject.ico
+      configure_file (${CMAKE_CURRENT_SOURCE_DIR}/../../node/desktop/resources/icons/RProject.ico
                      ${CMAKE_CURRENT_BINARY_DIR}/RProject.ico COPYONLY)
 
       configure_file (${CMAKE_CURRENT_SOURCE_DIR}/rstudio.exe.manifest
@@ -424,8 +424,8 @@ if(NOT RSTUDIO_ELECTRON)
                      ${CMAKE_CURRENT_BINARY_DIR}/Info.plist)
 
       # collect list of icns files
-      file(GLOB ICNS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/resources/icns/*.icns)
-      file(GLOB PNG_FILES ${CMAKE_CURRENT_SOURCE_DIR}/resources/png/*.png)
+      file(GLOB ICNS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/../../node/desktop/resources/icons/*.icns)
+      file(GLOB PNG_FILES ${CMAKE_CURRENT_SOURCE_DIR}/../../node/desktop/resources/png/*.png)
 
       # set our icns as the bundle icon
       set(MACOSX_BUNDLE_ICON_FILE RStudio.icns)
@@ -602,7 +602,7 @@ if(NOT RSTUDIO_ELECTRON)
    if (UNIX AND NOT APPLE)
 
       # add rstudio icon to root (so people installing from source or tar.gz can find it
-      install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/resources/freedesktop/icons/48x48/rstudio.png
+      install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/../../node/desktop/resources/freedesktop/icons/48x48/rstudio.png
             DESTINATION ${RSTUDIO_INSTALL_SUPPORTING})
 
       # install configured backtrace utility on linux
@@ -624,7 +624,7 @@ if(NOT RSTUDIO_ELECTRON)
    if(RSTUDIO_INSTALL_FREEDESKTOP)
 
       # define freedesktop dirs
-      set(RSTUDIO_FREEDESKTOP_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/resources/freedesktop)
+      set(RSTUDIO_FREEDESKTOP_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../node/desktop/resources/freedesktop)
       set(RSTUDIO_FREEDESKTOP_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/resources/freedesktop)
 
       # desktop file (dynamically configured with paths)
@@ -643,6 +643,7 @@ if(NOT RSTUDIO_ELECTRON)
       set(RSTUDIO_ICONS_32 ${RSTUDIO_FREEDESKTOP_SOURCE_DIR}/icons/32x32)
       set(RSTUDIO_ICONS_48 ${RSTUDIO_FREEDESKTOP_SOURCE_DIR}/icons/48x48)
       set(RSTUDIO_ICONS_256 ${RSTUDIO_FREEDESKTOP_SOURCE_DIR}/icons/256x256)
+      set(RSTUDIO_ICONS_512 ${RSTUDIO_FREEDESKTOP_SOURCE_DIR}/icons/512x512)
 
       # application icon
       install(FILES ${RSTUDIO_ICONS_32}/rstudio.png
@@ -657,6 +658,8 @@ if(NOT RSTUDIO_ELECTRON)
             DESTINATION /usr/share/icons/hicolor/48x48/apps)
       install(FILES ${RSTUDIO_ICONS_256}/rstudio.png
             DESTINATION /usr/share/icons/hicolor/256x256/apps)
+      install(FILES ${RSTUDIO_ICONS_512}/rstudio.png
+            DESTINATION /usr/share/icons/hicolor/512x512/apps)
 
       # .RData icon
       install(FILES ${RSTUDIO_ICONS_16}/application-x-r-data.png
@@ -669,6 +672,8 @@ if(NOT RSTUDIO_ELECTRON)
             DESTINATION /usr/share/icons/hicolor/48x48/mimetypes)
       install(FILES ${RSTUDIO_ICONS_256}/application-x-r-data.png
             DESTINATION /usr/share/icons/hicolor/256x256/mimetypes)
+      install(FILES ${RSTUDIO_ICONS_512}/application-x-r-data.png
+            DESTINATION /usr/share/icons/hicolor/512x512/mimetypes)
 
       # .Rproj icon
       install(FILES ${RSTUDIO_ICONS_16}/application-x-r-project.png
@@ -681,6 +686,8 @@ if(NOT RSTUDIO_ELECTRON)
             DESTINATION /usr/share/icons/hicolor/48x48/mimetypes)
       install(FILES ${RSTUDIO_ICONS_256}/application-x-r-project.png
             DESTINATION /usr/share/icons/hicolor/256x256/mimetypes)
+      install(FILES ${RSTUDIO_ICONS_256}/application-x-r-project.png
+            DESTINATION /usr/share/icons/hicolor/512x512/mimetypes)
    endif()
 
 elseif(WIN32 AND NOT RSTUDIO_SESSION_WIN32)
