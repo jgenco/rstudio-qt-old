@@ -17,6 +17,7 @@
 
 #include <boost/algorithm/string/trim.hpp>
 
+#include <QApplication>
 #include <QMessageBox>
 
 #include <core/system/System.hpp>
@@ -70,6 +71,9 @@ bool prepareEnvironment(Options& options)
    FilePath rLdScriptPath = supportingFilePath.completePath("bin/r-ldpath");
    if (!rLdScriptPath.exists())
       rLdScriptPath = supportingFilePath.completePath("session/r-ldpath");
+   if (!rLdScriptPath.exists()){
+      core::system::installPath("r-ldpath", QApplication::arguments().at(0).toUtf8(), &rLdScriptPath);
+   }
 #endif
    
    // attempt to detect R environment

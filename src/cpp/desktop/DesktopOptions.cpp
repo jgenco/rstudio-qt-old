@@ -635,7 +635,7 @@ FilePath Options::supportingFilePath() const
    if (supportingFilePath_.isEmpty())
    {
       // default to install path
-      core::system::installPath("..",
+      core::system::installPath("../share/rstudio/resources/app",
                                 QApplication::arguments().at(0).toUtf8(),
                                 &supportingFilePath_);
 
