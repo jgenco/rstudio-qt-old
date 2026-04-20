@@ -24,7 +24,6 @@
 
 #include <shared_core/SafeConvert.hpp>
 
-#include <core/CrashHandler.hpp>
 #include <core/FileSerializer.hpp>
 #include <core/json/JsonRpc.hpp>
 #include <core/Log.hpp>
@@ -526,11 +525,6 @@ int main(int argc, char* argv[])
 
       // ignore SIGPIPE
       Error error = core::system::ignoreSignal(core::system::SigPipe);
-      if (error)
-         LOG_ERROR(error);
-
-      // catch unhandled exceptions
-      error = core::crash_handler::initialize(core::crash_handler::ProgramMode::Desktop);
       if (error)
          LOG_ERROR(error);
 
