@@ -1,14 +1,14 @@
 <RCC>
     <qresource prefix="/icons">
-        <file>RStudio.ico</file>
-        <file>back.png</file>
-        <file>forward.png</file>
-        <file>print.png</file>
-        <file>reload.png</file>
-        <file>back_mac.png</file>
-        <file>forward_mac.png</file>
-        <file>print_mac.png</file>
-        <file>reload_mac.png</file>
-        <file>resources/freedesktop/icons/64x64/rstudio.png</file>
+        <file>../../node/desktop/resources/icons/RStudio.ico</file>
+        <file>../../node/desktop/src/assets/img/back.png</file>
+        <file>../../node/desktop/src/assets/img/forward.png</file>
+        <file>../../node/desktop/src/assets/img/print.png</file>
+        <file>../../node/desktop/src/assets/img/reload.png</file>
+        <file>../../node/desktop/src/assets/img/back_mac.png</file>
+        <file>../../node/desktop/src/assets/img/forward_mac.png</file>
+        <file>../../node/desktop/src/assets/img/print_mac.png</file>
+        <file>../../node/desktop/src/assets/img/reload_mac.png</file>
+        <file>../../node/desktop/src/assets/img/rstudio.png</file>
     </qresource>
 </RCC>
