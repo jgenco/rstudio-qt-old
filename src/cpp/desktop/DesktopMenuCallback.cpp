@@ -141,27 +141,27 @@ QAction* MenuCallback::addCustomAction(QString commandId,
       pAction = menuStack_.top()->addAction(
                QIcon(),
                label,
+               QKeySequence(Qt::CTRL | Qt::Key_0),
                this,
-               SIGNAL(zoomActualSize()),
-               QKeySequence(Qt::CTRL | Qt::Key_0));
+               SIGNAL(zoomActualSize()));
    }
    else if (commandId == QStringLiteral("zoomIn"))
    {
       pAction = menuStack_.top()->addAction(
                QIcon(),
                label,
+	       QKeySequence::ZoomIn,
                this,
-               SIGNAL(zoomIn()),
-               QKeySequence::ZoomIn);
+               SIGNAL(zoomIn()));
    }
    else if (commandId == QStringLiteral("zoomOut"))
    {
       pAction = menuStack_.top()->addAction(
                QIcon(),
                label,
+               QKeySequence::ZoomOut,
                this,
-               SIGNAL(zoomOut()),
-               QKeySequence::ZoomOut);
+               SIGNAL(zoomOut()));
    }
 #endif
    
@@ -175,18 +175,18 @@ QAction* MenuCallback::addCustomAction(QString commandId,
       pAction = menuStack_.top()->addAction(
                QIcon(),
                label,
+               QKeySequence(Qt::META | Qt::Key_Tab),
                this,
-               SLOT(actionInvoked()),
-               QKeySequence(Qt::META | Qt::Key_Tab));
+               SLOT(actionInvoked()));
    }
    else if (commandId == QStringLiteral("previousTab"))
    {
       pAction = menuStack_.top()->addAction(
                QIcon(),
                label,
+               QKeySequence(Qt::SHIFT | Qt::META | Qt::Key_Tab),
                this,
-               SLOT(actionInvoked()),
-               QKeySequence(Qt::SHIFT | Qt::META | Qt::Key_Tab));
+               SLOT(actionInvoked()));
    }
 #endif
 #ifdef Q_OS_LINUX
@@ -194,19 +194,19 @@ QAction* MenuCallback::addCustomAction(QString commandId,
    {
       pAction = menuStack_.top()->addAction(QIcon(),
                                             label,
-                                            this,
-                                            SLOT(actionInvoked()),
                                             QKeySequence(Qt::CTRL |
-                                                         Qt::Key_PageDown));
+                                                         Qt::Key_PageDown),
+                                            this,
+                                            SLOT(actionInvoked()));
    }
    else if (commandId == QString::fromUtf8("previousTab"))
    {
       pAction = menuStack_.top()->addAction(QIcon(),
                                             label,
-                                            this,
-                                            SLOT(actionInvoked()),
                                             QKeySequence(Qt::CTRL |
-                                                         Qt::Key_PageUp));
+                                                         Qt::Key_PageUp),
+                                            this,
+                                            SLOT(actionInvoked()));
    }
 #endif
 
@@ -299,8 +299,7 @@ void MenuCallback::addCommand(QString commandId,
 #ifndef Q_OS_MAC
    if (shortcut.contains(QString::fromUtf8("\n")))
    {
-      int value = (keySequence[0] & Qt::MODIFIER_MASK) + Qt::Key_Enter;
-      keySequence = QKeySequence(value);
+      keySequence = QKeySequence(keySequence[0].keyboardModifiers() | Qt::Key_Enter);
    }
 #endif
 
@@ -313,9 +312,9 @@ void MenuCallback::addCommand(QString commandId,
    {
       pAction = menuStack_.top()->addAction(QIcon(),
                                             label,
+					    keySequence,
                                             this,
-                                            SLOT(actionInvoked()),
-                                            keySequence);
+                                            SLOT(actionInvoked()));
       pAction->setData(commandId);
       pAction->setToolTip(tooltip);
       if (checkable)

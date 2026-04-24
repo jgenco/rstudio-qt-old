@@ -386,11 +386,9 @@ void GwtCallback::onClipboardSelectionChanged()
 
 void GwtCallback::doAction(const QKeySequence& keys)
 {
-   int keyCode = keys[0];
-   auto modifiers = static_cast<Qt::KeyboardModifier>(keyCode & Qt::KeyboardModifierMask);
-   keyCode &= ~Qt::KeyboardModifierMask;
+   QKeyCombination keyCode = keys[0];
 
-   QKeyEvent* keyEvent = new QKeyEvent(QKeyEvent::KeyPress, keyCode, modifiers);
+   QKeyEvent* keyEvent = new QKeyEvent(QKeyEvent::KeyPress, keyCode.key(), keyCode.keyboardModifiers());
    pOwner_->postWebViewEvent(keyEvent);
 }
 

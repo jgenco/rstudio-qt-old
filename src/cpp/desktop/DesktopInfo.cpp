@@ -61,10 +61,8 @@ double  s_zoomLevel            = 1.0;
 
 void buildFontDatabaseImpl()
 {
-   QFontDatabase db;
-
    QStringList fontList;
-   for (const QString& family : db.families())
+   for (const QString& family : QFontDatabase::families())
    {
       if (s_abortRequested)
          return;

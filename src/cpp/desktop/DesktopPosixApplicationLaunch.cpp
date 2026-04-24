@@ -70,9 +70,9 @@ protected:
          {
             QMouseEvent* fixedMouseEvent = new QMouseEvent(
                      mouseEvent->type(),
-                     mouseEvent->localPos(),
-                     mouseEvent->windowPos(),
-                     mouseEvent->screenPos(),
+                     mouseEvent->position(),
+                     mouseEvent->scenePosition(),
+                     mouseEvent->globalPosition(),
                      mouseEvent->button(),
                      mouseEvent->button(),
                      mouseEvent->modifiers());

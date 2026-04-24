@@ -44,6 +44,7 @@
 #include <QDataStream>    // Patch for building against Qt 5.5.1
 #include <QTime>
 #include <QRegularExpression>
+#include <QByteArrayView>
 
 #if defined(Q_OS_WIN)
 #include <QLibrary>
@@ -83,8 +84,8 @@ QtLocalPeer::QtLocalPeer(QObject* parent, const QString &appId)
 
     prefix.truncate(6);
 
-    QByteArray idc = id.toUtf8();
-    quint16 idNum = qChecksum(idc.constData(), idc.size());
+    QByteArrayView idc = QByteArrayView(id.toUtf8());
+    quint16 idNum = qChecksum(idc);
     socketName = QLatin1String("qtsingleapp-") + prefix
                  + QLatin1Char('-') + QString::number(idNum, 16);
 
