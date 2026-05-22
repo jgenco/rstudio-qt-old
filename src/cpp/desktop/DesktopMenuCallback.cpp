@@ -143,7 +143,7 @@ QAction* MenuCallback::addCustomAction(QString commandId,
                label,
                this,
                SIGNAL(zoomActualSize()),
-               QKeySequence(Qt::CTRL + Qt::Key_0));
+               QKeySequence(Qt::CTRL | Qt::Key_0));
    }
    else if (commandId == QStringLiteral("zoomIn"))
    {
@@ -177,7 +177,7 @@ QAction* MenuCallback::addCustomAction(QString commandId,
                label,
                this,
                SLOT(actionInvoked()),
-               QKeySequence(Qt::META + Qt::Key_Tab));
+               QKeySequence(Qt::META | Qt::Key_Tab));
    }
    else if (commandId == QStringLiteral("previousTab"))
    {
@@ -186,7 +186,7 @@ QAction* MenuCallback::addCustomAction(QString commandId,
                label,
                this,
                SLOT(actionInvoked()),
-               QKeySequence(Qt::SHIFT + Qt::META + Qt::Key_Tab));
+               QKeySequence(Qt::SHIFT | Qt::META | Qt::Key_Tab));
    }
 #endif
 #ifdef Q_OS_LINUX
@@ -196,7 +196,7 @@ QAction* MenuCallback::addCustomAction(QString commandId,
                                             label,
                                             this,
                                             SLOT(actionInvoked()),
-                                            QKeySequence(Qt::CTRL +
+                                            QKeySequence(Qt::CTRL |
                                                          Qt::Key_PageDown));
    }
    else if (commandId == QString::fromUtf8("previousTab"))
@@ -205,7 +205,7 @@ QAction* MenuCallback::addCustomAction(QString commandId,
                                             label,
                                             this,
                                             SLOT(actionInvoked()),
-                                            QKeySequence(Qt::CTRL +
+                                            QKeySequence(Qt::CTRL |
                                                          Qt::Key_PageUp));
    }
 #endif
@@ -281,7 +281,7 @@ void MenuCallback::addCommand(QString commandId,
    }
    else if (commandId == QStringLiteral("pasteWithIndentDummy"))
    {
-      keySequence = QKeySequence(Qt::CTRL + Qt::SHIFT + Qt::Key_V);
+      keySequence = QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_V);
    }
    else if (commandId == QStringLiteral("selectAllDummy"))
    {
@@ -468,7 +468,7 @@ WindowMenu::WindowMenu(QWidget *parent) : QMenu(QString::fromUtf8("&Window"), pa
 {
    // NOTE: CTRL means META on macOS
    pMinimize_ = addAction(QString::fromUtf8("Minimize"));
-   pMinimize_->setShortcut(Qt::CTRL + Qt::Key_M);
+   pMinimize_->setShortcut(Qt::CTRL | Qt::Key_M);
    connect(pMinimize_, SIGNAL(triggered()),
            this, SLOT(onMinimize()));
 

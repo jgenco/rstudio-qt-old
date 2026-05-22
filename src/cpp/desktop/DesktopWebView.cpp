@@ -18,12 +18,13 @@
 #include <QApplication>
 #include <QClipboard>
 #include <QMenu>
-#include <QNetworkReply>
 #include <QStyleFactory>
 
-#include <QWebEngineContextMenuData>
 #include <QWebEngineSettings>
 #include <QWebEngineHistory>
+#include <QWebEngineContextMenuRequest>
+
+#include <QRegularExpression>
 
 #include <core/system/Environment.hpp>
 
@@ -113,6 +114,7 @@ WebView::WebView(QUrl baseUrl, QWidget *parent, bool allowExternalNavigate) :
 {
 
    pWebPage_ = new WebPage(baseUrl, this, allowExternalNavigate);
+   pWebPage_->setView(this);
    init();
 }
 
@@ -124,6 +126,7 @@ WebView::WebView(QWebEngineProfile *profile,
    baseUrl_(baseUrl)
 {
    pWebPage_ = new WebPage(profile, baseUrl, this, allowExternalNavigate);
+   pWebPage_->setView(this);
    init();
 }
 
@@ -173,10 +176,11 @@ QString WebView::promptForFilename(const QNetworkRequest& request,
    if (pReply && pReply->hasRawHeader("content-disposition"))
    {
       QString headerValue = QString::fromUtf8(pReply->rawHeader("content-disposition"));
-      QRegExp regexp(QString::fromUtf8("filename=\"?([^\"]+)\"?"), Qt::CaseInsensitive);
-      if (regexp.indexIn(headerValue) >= 0)
+      QRegularExpression regexp(QString::fromUtf8("filename=\"?([^\"]+)\"?"), QRegularExpression::CaseInsensitiveOption);
+      QRegularExpressionMatch match = regexp.match(headerValue);
+      if (match.hasMatch())
       {
-         defaultFileName = regexp.cap(1);
+         defaultFileName = match.captured(1);
       }
    }
 
@@ -321,13 +325,13 @@ void WebView::contextMenuEvent(QContextMenuEvent* event)
 {
    QMenu* menu = new QMenu(this);
    
-   const auto& data = webPage()->contextMenuData();
+   const auto data = lastContextMenuRequest();
    
    bool canNavigateHistory =
          webPage()->history()->canGoBack() ||
          webPage()->history()->canGoForward();
    
-   if (data.selectedText().isEmpty() && canNavigateHistory)
+   if (data->selectedText().isEmpty() && canNavigateHistory)
    {
       auto* back    = menu->addAction(label(tr("&Back")),    [&]() { webPage()->history()->back(); });
       auto* forward = menu->addAction(label(tr("&Forward")), [&]() { webPage()->history()->forward(); });
@@ -338,20 +342,20 @@ void WebView::contextMenuEvent(QContextMenuEvent* event)
       menu->addSeparator();
    }
    
-   if (data.mediaUrl().isValid())
+   if (data->mediaUrl().isValid())
    {
-      switch (data.mediaType())
+      switch (data->mediaType())
       {
-      case QWebEngineContextMenuData::MediaTypeImage:
+      case QWebEngineContextMenuRequest::MediaTypeImage:
          
          menu->addAction(label(tr("Sa&ve image as...")),   [&]() { triggerPageAction(QWebEnginePage::DownloadImageToDisk); });
          menu->addAction(label(tr("Cop&y image")),         [&]() { triggerPageAction(QWebEnginePage::CopyImageToClipboard); });
          menu->addAction(label(tr("C&opy image address")), [&]() { triggerPageAction(QWebEnginePage::CopyImageUrlToClipboard); });
          break;
          
-      case QWebEngineContextMenuData::MediaTypeAudio:
+      case QWebEngineContextMenuRequest::MediaTypeAudio:
          
-         if (data.mediaFlags().testFlag(QWebEngineContextMenuData::MediaPaused))
+         if (data->mediaFlags().testFlag(QWebEngineContextMenuRequest::MediaPaused))
             menu->addAction(label(tr("&Play")), [&]() { triggerPageAction(QWebEnginePage::ToggleMediaPlayPause); });
          else
             menu->addAction(label(tr("&Pause")), [&]() { triggerPageAction(QWebEnginePage::ToggleMediaPlayPause); });
@@ -364,9 +368,9 @@ void WebView::contextMenuEvent(QContextMenuEvent* event)
          menu->addAction(label(tr("C&opy audio address")), [&]() { triggerPageAction(QWebEnginePage::CopyMediaUrlToClipboard); });
          break;
          
-      case QWebEngineContextMenuData::MediaTypeVideo:
+      case QWebEngineContextMenuRequest::MediaTypeVideo:
          
-         if (data.mediaFlags().testFlag(QWebEngineContextMenuData::MediaPaused))
+         if (data->mediaFlags().testFlag(QWebEngineContextMenuRequest::MediaPaused))
             menu->addAction(label(tr("&Play")), [&]() { triggerPageAction(QWebEnginePage::ToggleMediaPlayPause); });
          else
             menu->addAction(label(tr("&Pause")), [&]() { triggerPageAction(QWebEnginePage::ToggleMediaPlayPause); });
@@ -379,7 +383,7 @@ void WebView::contextMenuEvent(QContextMenuEvent* event)
          menu->addAction(label(tr("C&opy video address")), [&]() { triggerPageAction(QWebEnginePage::CopyMediaUrlToClipboard); });
          break;
          
-      case QWebEngineContextMenuData::MediaTypeFile:
+      case QWebEngineContextMenuRequest::MediaTypeFile:
          menu->addAction(label(tr("Sa&ve file as...")),   [&]() { triggerPageAction(QWebEnginePage::DownloadLinkToDisk); });
          menu->addAction(label(tr("C&opy link address")), [&]() { triggerPageAction(QWebEnginePage::CopyMediaUrlToClipboard); });
          break;
@@ -388,9 +392,9 @@ void WebView::contextMenuEvent(QContextMenuEvent* event)
          break;
       }
    }
-   else if (data.linkUrl().isValid())
+   else if (data->linkUrl().isValid())
    {
-      menu->addAction(label(tr("Open link in &browser")), [&]() { desktop::openUrl(data.linkUrl()); });
+      menu->addAction(label(tr("Open link in &browser")), [&]() { desktop::openUrl(data->linkUrl()); });
       menu->addAction(label(tr("Save lin&k as...")),      [&]() { triggerPageAction(QWebEnginePage::DownloadLinkToDisk); });
       menu->addAction(label(tr("Copy link addr&ess")),    [&]() { triggerPageAction(QWebEnginePage::CopyLinkToClipboard); });
    }
@@ -412,8 +416,8 @@ void WebView::contextMenuEvent(QContextMenuEvent* event)
       paste->setText(label(tr("&Paste")));
       selectAll->setText(label(tr("Select &all")));
       
-      cut->setEnabled(data.isContentEditable() && !data.selectedText().isEmpty());
-      copy->setEnabled(!data.selectedText().isEmpty());
+      cut->setEnabled(data->isContentEditable() && !data->selectedText().isEmpty());
+      copy->setEnabled(!data->selectedText().isEmpty());
       paste->setEnabled(QApplication::clipboard()->mimeData()->hasText());
       
       menu->addAction(cut);
@@ -466,8 +470,8 @@ void WebView::mouseNavigateButtonClick(QMouseEvent* pMouseEvent)
       "if (window.desktopHooks) "
       "  window.desktopHooks.mouseNavigateButtonClick(%1, %2, %3);")
          .arg(pMouseEvent->button() == Qt::ForwardButton ? QStringLiteral("true") : QStringLiteral("false"))
-         .arg(pMouseEvent->x())
-         .arg(pMouseEvent->y());
+         .arg(pMouseEvent->position().x())
+         .arg(pMouseEvent->position().y());
 
    webPage()->runJavaScript(command);
 }

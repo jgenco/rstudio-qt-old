@@ -45,30 +45,30 @@ if(NOT RSTUDIO_ELECTRON)
 
             set(QT_VERSION_SUBDIR "${QT_CANDIDATE}")
 
-            set(QMAKE_QT50_SDK "/opt/RStudio-QtSDK/Qt${QT_CANDIDATE}/${QT_VERSION_SUBDIR}/${QT_COMPILER}")
-            if(EXISTS ${QMAKE_QT50_SDK})
-               set(QT_QMAKE_EXECUTABLE "${QMAKE_QT50_SDK}/bin/qmake")
+            set(QMAKE_QT60_SDK "/opt/RStudio-QtSDK/Qt${QT_CANDIDATE}/${QT_VERSION_SUBDIR}/${QT_COMPILER}")
+            if(EXISTS ${QMAKE_QT60_SDK})
+               set(QT_QMAKE_EXECUTABLE "${QMAKE_QT60_SDK}/bin/qmake")
                set(QT_VERSION "${QT_CANDIDATE}")
                break()
             endif()
 
-            set(QMAKE_QT50_SDK "$ENV{HOME}/Qt${QT_CANDIDATE}/${QT_VERSION_SUBDIR}/${QT_COMPILER}")
-            if(EXISTS ${QMAKE_QT50_SDK})
-               set(QT_QMAKE_EXECUTABLE "${QMAKE_QT50_SDK}/bin/qmake")
+            set(QMAKE_QT60_SDK "$ENV{HOME}/Qt${QT_CANDIDATE}/${QT_VERSION_SUBDIR}/${QT_COMPILER}")
+            if(EXISTS ${QMAKE_QT60_SDK})
+               set(QT_QMAKE_EXECUTABLE "${QMAKE_QT60_SDK}/bin/qmake")
                set(QT_VERSION "${QT_CANDIDATE}")
                break()
             endif()
 
-            set(QMAKE_QT50_SDK "$ENV{HOME}/Qt/${QT_VERSION_SUBDIR}/${QT_COMPILER}")
-            if(EXISTS ${QMAKE_QT50_SDK})
-               set(QT_QMAKE_EXECUTABLE "${QMAKE_QT50_SDK}/bin/qmake")
+            set(QMAKE_QT60_SDK "$ENV{HOME}/Qt/${QT_VERSION_SUBDIR}/${QT_COMPILER}")
+            if(EXISTS ${QMAKE_QT60_SDK})
+               set(QT_QMAKE_EXECUTABLE "${QMAKE_QT60_SDK}/bin/qmake")
                set(QT_VERSION "${QT_CANDIDATE}")
                break()
             endif()
 
-            set(QMAKE_QT50_SDK "$ENV{HOME}/opt/local/qt/${QT_VERSION_SUBDIR}")
-            if(EXISTS ${QMAKE_QT50_SDK})
-               set(QT_QMAKE_EXECUTABLE "${QMAKE_QT50_SDK}/bin/qmake")
+            set(QMAKE_QT60_SDK "$ENV{HOME}/opt/local/qt/${QT_VERSION_SUBDIR}")
+            if(EXISTS ${QMAKE_QT60_SDK})
+               set(QT_QMAKE_EXECUTABLE "${QMAKE_QT60_SDK}/bin/qmake")
                set(QT_VERSION "${QT_CANDIDATE}")
                break()
             endif()
@@ -81,19 +81,19 @@ if(NOT RSTUDIO_ELECTRON)
       set(QT_VERSION_SUBDIR "${QT_VERSION}")
       if(NOT QT_QMAKE_EXECUTABLE)
 
-         set(QMAKE_QT50_SDK "C:\\Qt\\Qt${QT_VERSION}\\${QT_VERSION_SUBDIR}\\msvc2017_64")
-         if(EXISTS ${QMAKE_QT50_SDK})
-            set(QT_QMAKE_EXECUTABLE "${QMAKE_QT50_SDK}\\bin\\qmake.exe")
+         set(QMAKE_QT60_SDK "C:\\Qt\\Qt${QT_VERSION}\\${QT_VERSION_SUBDIR}\\msvc2017_64")
+         if(EXISTS ${QMAKE_QT60_SDK})
+            set(QT_QMAKE_EXECUTABLE "${QMAKE_QT60_SDK}\\bin\\qmake.exe")
          endif()
 
-         set(QMAKE_QT50_SDK "C:\\Qt\\${QT_VERSION_SUBDIR}\\msvc2017_64")
-         if(EXISTS ${QMAKE_QT50_SDK})
-            set(QT_QMAKE_EXECUTABLE "${QMAKE_QT50_SDK}\\bin\\qmake.exe")
+         set(QMAKE_QT60_SDK "C:\\Qt\\${QT_VERSION_SUBDIR}\\msvc2017_64")
+         if(EXISTS ${QMAKE_QT60_SDK})
+            set(QT_QMAKE_EXECUTABLE "${QMAKE_QT60_SDK}\\bin\\qmake.exe")
          endif()
 
-         set(QMAKE_QT50_SDK "C:\\Qt${QT_VERSION}\\${QT_VERSION_SUBDIR}\\msvc2017_64")
-         if(EXISTS ${QMAKE_QT50_SDK})
-            set(QT_QMAKE_EXECUTABLE "${QMAKE_QT50_SDK}\\bin\\qmake.exe")
+         set(QMAKE_QT60_SDK "C:\\Qt${QT_VERSION}\\${QT_VERSION_SUBDIR}\\msvc2017_64")
+         if(EXISTS ${QMAKE_QT60_SDK})
+            set(QT_QMAKE_EXECUTABLE "${QMAKE_QT60_SDK}\\bin\\qmake.exe")
          endif()
 
       endif()
@@ -116,27 +116,23 @@ if(NOT RSTUDIO_ELECTRON)
       -DQT_DEPRECATED_WARNINGS
       -DQT_NO_SIGNALS_SLOTS_KEYWORDS)
    set(CMAKE_INCLUDE_CURRENT_DIR ON)
-
-   find_package(Qt5Core REQUIRED)
-   find_package(Qt5Widgets REQUIRED)
-   find_package(Qt5Gui REQUIRED)
-   find_package(Qt5Network REQUIRED)
-   find_package(Qt5WebChannel REQUIRED)
-   find_package(Qt5WebEngine REQUIRED)
-   find_package(Qt5WebEngineWidgets REQUIRED)
-   find_package(Qt5PrintSupport REQUIRED)
-   find_package(Qt5Quick REQUIRED)
-   find_package(Qt5QuickWidgets REQUIRED)
-   find_package(Qt5Positioning REQUIRED)
-   find_package(Qt5Sensors REQUIRED)
-   find_package(Qt5Svg REQUIRED)
-   find_package(Qt5Xml REQUIRED)
-   find_package(Qt5XmlPatterns REQUIRED)
-   find_package(Qt5Qml REQUIRED)
-   find_package(Qt5Sql REQUIRED)
-   find_package(Qt5OpenGL REQUIRED)
+   #merged qtwebengine
+   #merged(required?) svg,qtbase[xml]
+   find_package(Qt6Core REQUIRED)
+   find_package(Qt6Widgets REQUIRED)
+   find_package(Qt6Gui REQUIRED)
+   find_package(Qt6Network REQUIRED)
+   find_package(Qt6WebChannel REQUIRED)
+   find_package(Qt6WebEngineCore REQUIRED)
+   find_package(Qt6WebEngineWidgets REQUIRED)
+   find_package(Qt6PrintSupport REQUIRED)
+   find_package(Qt6Quick REQUIRED)
+   find_package(Qt6QuickWidgets REQUIRED)
+   find_package(Qt6Svg REQUIRED)
+   find_package(Qt6Qml REQUIRED)
+   find_package(Qt6OpenGL REQUIRED)
    if(UNIX AND NOT APPLE)
-      find_package(Qt5DBus REQUIRED)
+      find_package(Qt6DBus REQUIRED)
    endif()
 
    get_filename_component(QT_BINARY_PATH  "${QT_BIN_DIR}"            ABSOLUTE CACHE)
@@ -156,6 +152,7 @@ if(NOT RSTUDIO_ELECTRON)
 
    # include files
    file(GLOB_RECURSE DESKTOP_HEADER_FILES "*.h*")
+   list(FILTER DESKTOP_HEADER_FILES EXCLUDE REGEX ${CMAKE_CURRENT_SOURCE_DIR}/html/.*\\.html)
    if (NOT WIN32)
       list(REMOVE_ITEM DESKTOP_HEADER_FILES ${CMAKE_CURRENT_SOURCE_DIR}/DesktopChooseRHome.hpp)
    endif (NOT WIN32)
@@ -296,14 +293,14 @@ if(NOT RSTUDIO_ELECTRON)
    )
 
    # ensure moc files are generated
-   qt5_wrap_cpp(MOC_DESKTOP_SOURCE_FILES ${MOC_DESKTOP_HEADER_FILES})
-   qt5_wrap_ui(DESKTOP_UI_SOURCES
+   qt6_wrap_cpp(MOC_DESKTOP_SOURCE_FILES ${MOC_DESKTOP_HEADER_FILES})
+   qt6_wrap_ui(DESKTOP_UI_SOURCES
       DesktopChooseRHome.ui
       DesktopInputDialog.ui
    )
 
    set(DESKTOP_RESOURCES_FILES desktop.qrc)
-   qt5_add_resources(DESKTOP_RESOURCES_SOURCES ${DESKTOP_RESOURCES_FILES})
+   qt6_add_resources(DESKTOP_RESOURCES_SOURCES ${DESKTOP_RESOURCES_FILES})
 
    if(WIN32)
 
@@ -341,27 +338,23 @@ if(NOT RSTUDIO_ELECTRON)
    endif()
 
    set(RSTUDIO_QTMODULES
-      Qt5::Core
-      Qt5::Widgets
-      Qt5::Gui
-      Qt5::Network
-      Qt5::WebChannel
-      Qt5::WebEngine
-      Qt5::WebEngineWidgets
-      Qt5::PrintSupport
-      Qt5::Quick
-      Qt5::QuickWidgets
-      Qt5::Positioning
-      Qt5::Sensors
-      Qt5::Svg
-      Qt5::Xml
-      Qt5::XmlPatterns
-      Qt5::Qml
+      Qt6::Core
+      Qt6::Widgets
+      Qt6::Gui
+      Qt6::Network
+      Qt6::WebChannel
+      Qt6::WebEngineCore
+      Qt6::WebEngineWidgets
+      Qt6::PrintSupport
+      Qt6::Quick
+      Qt6::QuickWidgets
+      Qt6::Svg
+      Qt6::Qml
    )
 
    if(UNIX AND NOT APPLE)
       set(RSTUDIO_QTMODULES ${RSTUDIO_QTMODULES}
-         Qt5::DBus
+         Qt6::DBus
    )
    endif()
 
@@ -390,8 +383,7 @@ if(NOT RSTUDIO_ELECTRON)
       # These cause issues with macdeployqt due to missing dependencies; suspect we don't need
       # these on any platform.
       set(RSTUDIO_QTMODULES ${RSTUDIO_QTMODULES}
-         Qt5::Sql
-         Qt5::OpenGL
+         Qt6::OpenGL
       )
 
       # add rpath for linux so we can find qt libraries in our bin dir
@@ -499,7 +491,7 @@ if(NOT RSTUDIO_ELECTRON)
 
       # copy qt plugins
       if(WIN32)
-         set(QT_IMAGEFORMATS_DIR "${Qt5Core_DIR}/../../../plugins/imageformats")
+         set(QT_IMAGEFORMATS_DIR "${Qt6Core_DIR}/../../../plugins/imageformats")
          install(PROGRAMS "${QT_IMAGEFORMATS_DIR}/qgif${LIB_SUFFIX}.dll"
                         "${QT_IMAGEFORMATS_DIR}/qico${LIB_SUFFIX}.dll"
                         "${QT_IMAGEFORMATS_DIR}/qjpeg${LIB_SUFFIX}.dll"
@@ -508,7 +500,7 @@ if(NOT RSTUDIO_ELECTRON)
                         "${QT_IMAGEFORMATS_DIR}/qtiff${LIB_SUFFIX}.dll"
                DESTINATION ${QTPLUGINS_DEST_DIR}/plugins/imageformats)
 
-         set(QT_PLATFORMS_DIR "${Qt5Core_DIR}/../../../plugins/platforms")
+         set(QT_PLATFORMS_DIR "${Qt6Core_DIR}/../../../plugins/platforms")
          install(PROGRAMS "${QT_PLATFORMS_DIR}/qminimal${LIB_SUFFIX}.dll"
                         "${QT_PLATFORMS_DIR}/qwindows${LIB_SUFFIX}.dll"
                DESTINATION "${QTPLUGINS_DEST_DIR}/plugins/platforms")
@@ -551,8 +543,8 @@ if(NOT RSTUDIO_ELECTRON)
       elseif(UNIX)
 
          # install dependent libraries
-         get_filename_component(QT_LIBRARY_DIR "${Qt5Core_DIR}/../../../lib" ABSOLUTE CACHE)
-         get_filename_component(QT_RESOURCES_DIR "${Qt5Core_DIR}/../../../resources" ABSOLUTE CACHE)
+         get_filename_component(QT_LIBRARY_DIR "${Qt6Core_DIR}/../../../lib" ABSOLUTE CACHE)
+         get_filename_component(QT_RESOURCES_DIR "${Qt6Core_DIR}/../../../resources" ABSOLUTE CACHE)
          set(QT_FULL_VERSION ${QT_VERSION})
          set(SO_VERSION 56)
 
@@ -560,7 +552,11 @@ if(NOT RSTUDIO_ELECTRON)
          set(ICU_LIBRARIES libicui18n libicuuc libicudata)
          foreach(ICU_LIBRARY ${ICU_LIBRARIES})
             add_library(${ICU_LIBRARY} SHARED IMPORTED)
-            set_property(TARGET ${ICU_LIBRARY} PROPERTY IMPORTED_LOCATION "${QT_LIBRARY_DIR}/${ICU_LIBRARY}.so")
+           if(EXISTS "${QT_LIBRARY_DIR}64/${ICU_LIBRARY}.so")
+               set_property(TARGET ${ICU_LIBRARY} PROPERTY IMPORTED_LOCATION "${QT_LIBRARY_DIR}64/${ICU_LIBRARY}.so")
+           else()
+               set_property(TARGET ${ICU_LIBRARY} PROPERTY IMPORTED_LOCATION "${QT_LIBRARY_DIR}/${ICU_LIBRARY}.so")
+           endif()
          endforeach()
          target_link_libraries(rstudio ${ICU_LIBRARIES})
 
@@ -570,8 +566,6 @@ if(NOT RSTUDIO_ELECTRON)
             "${CMAKE_CURRENT_BINARY_DIR}/install/LinuxInstallQt.sh"
             @ONLY)
 
-         install_process(
-            "${CMAKE_CURRENT_BINARY_DIR}/install/LinuxInstallQt.sh")
 
       endif()
 
@@ -708,5 +702,6 @@ elseif(WIN32 AND NOT RSTUDIO_SESSION_WIN32)
       ${TESTS_INCLUDE_DIR}
    )
 
+   add_subdirectory(urlopener)
    add_subdirectory(synctex/rsinverse)
 endif()

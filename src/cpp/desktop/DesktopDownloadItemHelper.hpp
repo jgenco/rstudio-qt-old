@@ -18,7 +18,9 @@
 
 #include <QObject>
 
-#include <QWebEngineDownloadItem>
+#include <QWebEngineDownloadRequest>
+#include <QFileInfo>
+#include <QDir>
 
 namespace rstudio {
 namespace desktop {
@@ -30,19 +32,19 @@ class DownloadHelper : public QObject
 public:
    
    // NOTE: DownloadHelper automatically frees itself after the download
-   // is finished, in response to &QWebEngineDownloadItem::finished() signal
+   // is finished, in response to &QWebEngineDownloadRequest::finished() signal
    static DownloadHelper* manageDownload(
-         QWebEngineDownloadItem* item,
+         QWebEngineDownloadRequest* item,
          const QString& path);
    
 public Q_SLOTS:
    void onDownloadProgress(qint64 bytesReceived, qint64 bytesTotal);
    void onFinished();
-   void onPausedChanged(bool isPaused);
-   void onStateChanged(QWebEngineDownloadItem::DownloadState state);
+   void onPausedChanged();
+   void onStateChanged(QWebEngineDownloadRequest::DownloadState state);
    
 private:
-   DownloadHelper(QWebEngineDownloadItem* item);
+   DownloadHelper(QWebEngineDownloadRequest* item);
 };
 
 } // namespace desktop

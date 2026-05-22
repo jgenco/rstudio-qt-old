@@ -43,9 +43,9 @@ SatelliteWindow::SatelliteWindow(MainWindow* pMainWindow, QString name, WebPage*
    // satellites don't have a menu, so connect zoom keyboard shortcuts
    // directly
    // NOTE: CTRL implies META on macOS
-   QShortcut* zoomActualSizeShortcut = new QShortcut(Qt::CTRL + Qt::Key_0, this);
+   QShortcut* zoomActualSizeShortcut = new QShortcut(Qt::CTRL | Qt::Key_0, this);
 #ifdef Q_OS_MAC
-   QShortcut* zoomInShortcut = new QShortcut(Qt::CTRL + Qt::Key_Equal, this);
+   QShortcut* zoomInShortcut = new QShortcut(Qt::CTRL | Qt::Key_Equal, this);
 #else
    QShortcut* zoomInShortcut = new QShortcut(QKeySequence::ZoomIn, this);
 #endif

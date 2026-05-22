@@ -64,21 +64,23 @@ void onLinkHovered(const QString& url)
    s_hoveredUrl = url;
 }
 
-void handlePdfDownload(QWebEngineDownloadItem* downloadItem,
+void handlePdfDownload(QWebEngineDownloadRequest* downloadItem,
                        const QString& downloadPath)
 {
    QObject::connect(
-            downloadItem, &QWebEngineDownloadItem::finished,
+            downloadItem, &QWebEngineDownloadRequest::isFinishedChanged,
             [=]()
    {
       desktop::openFile(downloadPath);
    });
    
-   downloadItem->setPath(downloadPath);
+   QFileInfo filepath = QFileInfo(downloadPath);
+   downloadItem->setDownloadDirectory(filepath.dir().absolutePath());
+   downloadItem->setDownloadFileName(filepath.fileName());
    downloadItem->accept();
 }
 
-void onPdfDownloadRequested(QWebEngineDownloadItem* downloadItem)
+void onPdfDownloadRequested(QWebEngineDownloadRequest* downloadItem)
 {
    QString scratchDir =
          QString::fromStdString(options().scratchTempDir().getAbsolutePath());
@@ -109,17 +111,20 @@ void onPdfDownloadRequested(QWebEngineDownloadItem* downloadItem)
       return handlePdfDownload(downloadItem, tempFile.fileName());
 }
 
-void onDownloadRequested(QWebEngineDownloadItem* downloadItem)
+void onDownloadRequested(QWebEngineDownloadRequest* downloadItem)
 {
    // download and then open PDF files requested by the user
    if (downloadItem->mimeType() == QStringLiteral("application/pdf"))
       return onPdfDownloadRequested(downloadItem);
    
    // request directory from user
+   QFileInfo filepath = QFileInfo(downloadItem->downloadDirectory(),
+		   downloadItem->downloadFileName());
+
    QString downloadPath = QFileDialog::getSaveFileName(
             nullptr,
             QStringLiteral("Save File"),
-            downloadItem->path());
+            filepath.filePath());
    
    if (downloadPath.isEmpty())
       return;
@@ -313,7 +318,7 @@ QWebEnginePage* WebPage::createWindow(QWebEnginePage::WebWindowType type)
 
       // allow for Ctrl + W to close window (NOTE: Ctrl means Meta on macOS)
       QAction* action = new QAction(pWindow);
-      action->setShortcut(Qt::CTRL + Qt::Key_W);
+      action->setShortcut(Qt::CTRL | Qt::Key_W);
       pWindow->addAction(action);
       QObject::connect(
                action, &QAction::triggered,
@@ -595,6 +600,18 @@ void WebPage::triggerAction(WebAction action, bool checked)
    QWebEnginePage::triggerAction(action, checked);
 }
 
+void WebPage::setView(QWidget * webview){
+   webView_ = webview;
+
+}
+QWidget * WebPage::view(){
+   if(webViewSet){
+      return webView_;
+   }else{
+      //qDebug() << "This shouldn't be here\n";
+      return nullptr;
+   }
+}
 PendingWindow::PendingWindow(QString name,
                              MainWindow* pMainWindow,
                              int screenX,

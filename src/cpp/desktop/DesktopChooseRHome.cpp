@@ -159,9 +159,8 @@ void ChooseRHome::chooseOther()
       if (inputDialog.exec() != QDialog::Accepted)
          return;
 
-      int idx = items.indexOf(QRegExp(inputDialog.textValue(),
-                                      Qt::CaseSensitive,
-                                      QRegExp::FixedString));
+      int idx = items.indexOf(inputDialog.textValue(),0,Qt::CaseInsensitive)
+
       if (idx < 0)
          return;
       rVer = versions.at(idx);

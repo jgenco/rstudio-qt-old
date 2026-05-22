@@ -22,6 +22,8 @@
 #include <QtGui>
 #include <QSessionManager>
 
+#include <QWebEngineHttpRequest>
+
 #include <core/Thread.hpp>
 
 #include "DesktopInfo.hpp"

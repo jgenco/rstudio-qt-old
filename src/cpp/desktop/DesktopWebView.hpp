@@ -18,6 +18,8 @@
 
 #include <QtGui>
 #include <QWebEngineView>
+#include <QNetworkRequest>
+#include <QNetworkReply>
 
 #include "DesktopWebPage.hpp"
 

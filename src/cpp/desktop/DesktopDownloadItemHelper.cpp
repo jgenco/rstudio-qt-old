@@ -21,27 +21,30 @@ namespace rstudio {
 namespace desktop {
 
 DownloadHelper* DownloadHelper::manageDownload(
-      QWebEngineDownloadItem* item,
+      QWebEngineDownloadRequest* item,
       const QString& path)
 {
    DownloadHelper* helper = new DownloadHelper(item);
-   item->setPath(path);
+   QFileInfo filepath = QFileInfo(path);
+   item->setDownloadDirectory(filepath.dir().absolutePath());
+   item->setDownloadFileName(filepath.fileName());
    item->accept();
    return helper;
 }
 
-DownloadHelper::DownloadHelper(QWebEngineDownloadItem* item)
+DownloadHelper::DownloadHelper(QWebEngineDownloadRequest* item)
 {
-   connect(item, &QWebEngineDownloadItem::downloadProgress,
-           this,  &DownloadHelper::onDownloadProgress);
+//Replace w {total,received]byteschanged if needed
+//   connect(item, &QWebEngineDownloadRequest::downloadProgress,
+//           this,  &DownloadHelper::onDownloadProgress);
    
-   connect(item, &QWebEngineDownloadItem::finished,
+   connect(item, &QWebEngineDownloadRequest::isFinishedChanged,
            this, &DownloadHelper::onFinished);
    
-   connect(item, &QWebEngineDownloadItem::isPausedChanged,
+   connect(item, &QWebEngineDownloadRequest::isPausedChanged,
            this, &DownloadHelper::onPausedChanged);
    
-   connect(item, &QWebEngineDownloadItem::stateChanged,
+   connect(item, &QWebEngineDownloadRequest::stateChanged,
            this, &DownloadHelper::onStateChanged);
 }
 
@@ -51,14 +54,14 @@ void DownloadHelper::onDownloadProgress(qint64 bytesReceived, qint64 bytesTotal)
 
 void DownloadHelper::onFinished()
 {
-   deleteLater();
+      deleteLater();
 }
 
-void DownloadHelper::onPausedChanged(bool isPaused)
+void DownloadHelper::onPausedChanged()
 {
 }
 
-void DownloadHelper::onStateChanged(QWebEngineDownloadItem::DownloadState state)
+void DownloadHelper::onStateChanged(QWebEngineDownloadRequest::DownloadState state)
 {
 }
 

@@ -101,6 +101,8 @@ public:
 
    inline WebProfile* profile() { return static_cast<WebProfile*>(QWebEnginePage::profile()); }
 
+   void setView(QWidget * webview);
+   QWidget *view();
 public Q_SLOTS:
    bool shouldInterruptJavaScript();
    void closeRequested();
@@ -130,6 +132,8 @@ private:
    bool allowExternalNav_;
    std::queue<PendingWindow> pendingWindows_;
    QDir defaultSaveDir_;
+   QWidget *webView_;
+   bool webViewSet;
 };
 
 } // namespace desktop

@@ -43,6 +43,7 @@
 #include <QCoreApplication>
 #include <QDataStream>    // Patch for building against Qt 5.5.1
 #include <QTime>
+#include <QRegularExpression>
 
 #if defined(Q_OS_WIN)
 #include <QLibrary>
@@ -78,7 +79,8 @@ QtLocalPeer::QtLocalPeer(QObject* parent, const QString &appId)
 #endif
         prefix = id.section(QLatin1Char('/'), -1);
     }
-    prefix.remove(QRegExp(QString::fromUtf8("[^a-zA-Z]")));
+    prefix.remove(QRegularExpression(QStringLiteral("[^a-zA-Z]")));
+
     prefix.truncate(6);
 
     QByteArray idc = id.toUtf8();

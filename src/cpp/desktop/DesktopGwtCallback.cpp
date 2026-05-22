@@ -125,7 +125,7 @@ Synctex& GwtCallback::synctex()
 void GwtCallback::printText(QString text)
 {
    QPrinter printer;
-   printer.setPageMargins(1.0, 1.0, 1.0, 1.0, QPrinter::Inch);
+   printer.setPageMargins(QMarginsF(1.0, 1.0, 1.0, 1.0), QPageLayout::Inch);
 
    QPrintPreviewDialog dialog(&printer);
    dialog.setWindowModality(Qt::WindowModal);
@@ -159,8 +159,8 @@ void GwtCallback::paintPrintText(QPrinter* printer)
     int y = 0;
 
     // compute page boundaries (used as bounds when painting on page)
-    int pageWidth = printer->pageRect().width();
-    int pageHeight = printer->pageRect().height();
+    int pageWidth  = printer->pageLayout().paintRectPixels(printer->resolution()).width();
+    int pageHeight = printer->pageLayout().paintRectPixels(printer->resolution()).height();
     QRect pageRect(0, 0, pageWidth, pageHeight);
 
     // start drawing line-by-line
@@ -680,7 +680,7 @@ void GwtCallback::openMinimalWindow(QString name,
       
       // ensure minimal windows can be closed with Ctrl+W (Cmd+W on macOS)
       QAction* closeWindow = new QAction(browser);
-      closeWindow->setShortcut(Qt::CTRL + Qt::Key_W);
+      closeWindow->setShortcut(Qt::CTRL | Qt::Key_W);
       connect(closeWindow, &QAction::triggered,
               browser, &BrowserWindow::close);
       browser->addAction(closeWindow);

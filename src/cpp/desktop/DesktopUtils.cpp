@@ -434,7 +434,7 @@ void openUrl(const QUrl& url)
 
 QFileDialog::Options standardFileDialogOptions()
 {
-   return nullptr;
+   return QFileDialog::Options();
 }
 
 #endif

@@ -17,7 +17,6 @@
 
 #include <QApplication>
 #include <QToolBar>
-#include <QDesktopWidget>
 
 namespace rstudio {
 namespace desktop {

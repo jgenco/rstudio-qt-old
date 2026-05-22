@@ -412,17 +412,17 @@ void initializeRenderingEngine(std::vector<char*>* pArguments)
    if (engine == QStringLiteral("desktop"))
    {
       QCoreApplication::setAttribute(Qt::AA_UseDesktopOpenGL);
-      QQuickWindow::setSceneGraphBackend(QSGRendererInterface::OpenGL);
+      QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
    }
    else if (engine == QStringLiteral("gles"))
    {
       QCoreApplication::setAttribute(Qt::AA_UseOpenGLES);
-      QQuickWindow::setSceneGraphBackend(QSGRendererInterface::OpenGL);
+      QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
    }
    else if (engine == QStringLiteral("software"))
    {
       QCoreApplication::setAttribute(Qt::AA_UseSoftwareOpenGL);
-      QQuickWindow::setSceneGraphBackend(QSGRendererInterface::Software);
+      QQuickWindow::setGraphicsApi(QSGRendererInterface::Software);
       
       // allow WebGL rendering with the software renderer
       static char enableWebglSoftwareRendering[] = "--enable-webgl-software-rendering";
@@ -541,7 +541,7 @@ int main(int argc, char* argv[])
          LOG_ERROR(error);
 
       // set application attributes
-      QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
+      //QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
 
       // don't synthesize mouse events for unhandled tablet events,
       // as this causes tablet clicks to be duplicated (effectively

@@ -65,8 +65,8 @@ void InputDialog::setTextValue(const QString& value)
 
 void InputDialog::setSelection(int offset, int length)
 {
-   offset = std::min(offset, textValue().size());
-   length = std::min(length,
+   offset = qMin(offset, textValue().size());
+   length = qMin(length,
                      textValue().size() - offset);
 
    ui->lineEdit->setSelection(offset, length);
