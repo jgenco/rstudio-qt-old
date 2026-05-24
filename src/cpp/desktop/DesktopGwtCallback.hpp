@@ -253,6 +253,8 @@ public Q_SLOTS:
 
    void setShinyDialogUrl(QString url);
 
+   void injectShinyDialogCss(QString css);
+
    QString getScrollingCompensationType();
 
    bool isMacOS();

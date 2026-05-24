@@ -1500,6 +1500,12 @@ void GwtCallback::setShinyDialogUrl(QString url)
    pOwner_->webPage()->setShinyDialogUrl(url);
 }
 
+//allows styling(dark mode) of modal windows - seems not needed for QT
+void GwtCallback::injectShinyDialogCss(QString css)
+{
+   std::cout << "injectShinyDialogCss: " << css.toStdString() << std::endl;
+}
+
 void GwtCallback::reloadViewerZoomWindow(QString url)
 {
    BrowserWindow* pBrowser = s_windowTracker.getWindow(
