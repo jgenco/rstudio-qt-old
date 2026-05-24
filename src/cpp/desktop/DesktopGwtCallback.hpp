@@ -116,6 +116,7 @@ public Q_SLOTS:
    void onWorkbenchInitialized(QString scratchPath);
    void showFolder(QString path);
    void showFile(QString path);
+   void beep();
    void showWordDoc(QString path);
    void showPptPresentation(QString path);
    void showPDF(QString path, int pdfPage);

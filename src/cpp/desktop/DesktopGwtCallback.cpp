@@ -567,6 +567,12 @@ void GwtCallback::showFile(QString path)
 
 #ifndef Q_OS_MAC
 
+void GwtCallback::beep()
+{
+   std::cout << "BEEP!" << std::endl;
+   QApplication::beep();
+}
+
 void GwtCallback::showWordDoc(QString path)
 {
 #ifdef Q_OS_WIN32
