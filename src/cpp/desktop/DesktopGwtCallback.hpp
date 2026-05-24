@@ -202,6 +202,9 @@ public Q_SLOTS:
    void changeTitleBarColor(int red, int green, int blue);
    void syncToEditorTheme(bool isDark);
 
+   bool getEnableSplashScreen();
+   void setEnableSplashScreen(bool enable);
+
    bool getEnableAccessibility();
    void setEnableAccessibility(bool enable);
 
@@ -282,6 +285,8 @@ public Q_SLOTS:
    void consoleLog(QString output);
 
    void signOut();
+
+   void showSplashScreen();
 
 private:
    Synctex& synctex();

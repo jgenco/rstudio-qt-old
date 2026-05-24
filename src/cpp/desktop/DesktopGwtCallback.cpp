@@ -1336,6 +1336,18 @@ void GwtCallback::syncToEditorTheme(bool isDark)
    }
 }
 
+//Electron has a little splash screen on load
+bool GwtCallback::getEnableSplashScreen()
+{
+   std::cout << "GwtCallback::getEnableSplashScreen: " << false << std::endl;
+   return false;
+}
+
+void GwtCallback::setEnableSplashScreen(bool enable)
+{
+   std::cout << "GwtCallback::setEnableSplashScreen: " << enable << std::endl;
+}
+
 bool GwtCallback::getEnableAccessibility()
 {
    return options().enableAccessibility();
@@ -1680,6 +1692,12 @@ void GwtCallback::signOut()
                pMainWindow_->getRemoteDesktopSessionLauncher()->sessionServer());
       pMainWindow_->getRemoteDesktopSessionLauncher()->closeOnSignOut();
    }
+}
+
+//Electron has a little splash screen on load
+void GwtCallback::showSplashScreen()
+{
+   std::cout << "GwtCallback::showSplashScreen:" << std::endl;
 }
 
 } // namespace desktop
