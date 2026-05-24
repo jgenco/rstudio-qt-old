@@ -1700,5 +1700,13 @@ void GwtCallback::showSplashScreen()
    std::cout << "GwtCallback::showSplashScreen:" << std::endl;
 }
 
+//used for drag and drop files doesn't curently work it just returns '{}'
+//possibly something wrong in QT
+QString GwtCallback::getPathForFile(QJsonValue jsonString)
+{
+   std::cout << "GwtCallback::getPathForFile: " << QString::fromUtf8(jsonString.toJson()).toStdString() << std::endl;
+   return(QString());
+}
+
 } // namespace desktop
 } // namespace rstudio

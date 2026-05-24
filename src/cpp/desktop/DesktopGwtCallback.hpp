@@ -288,6 +288,8 @@ public Q_SLOTS:
 
    void showSplashScreen();
 
+   QString getPathForFile(QJsonValue jsonString);
+
 private:
    Synctex& synctex();
    void activateAndFocusOwner();
