@@ -201,6 +201,17 @@ void GwtCallback::printFinished(int result)
    printText_.clear();
 }
 
+//I think these two functions are for testing
+void GwtCallback::writeStdout(QString output)
+{
+   std::cout << "writeStdout:" << output.toStdString() << std::endl;
+}
+
+void GwtCallback::writeStderr(QString output)
+{
+   std::cout << "writeStderr:" << output.toStdString() << std::endl;
+}
+
 void GwtCallback::browseUrl(QString url)
 {
    QUrl qurl = QUrl::fromEncoded(url.toUtf8());
@@ -1650,6 +1661,12 @@ int GwtCallback::getProxyPortNumber()
 void GwtCallback::setProjectDirectory(QString projectDir)
 {
    std::cout << "GwtCallback::setProjectDirectory:" << projectDir.toStdString() << std::endl;
+}
+
+//I think this function is for testing
+void GwtCallback::consoleLog(QString output)
+{
+   std::cout << "consoleLog:" << output.toStdString() << std::endl;
 }
 
 void GwtCallback::signOut()

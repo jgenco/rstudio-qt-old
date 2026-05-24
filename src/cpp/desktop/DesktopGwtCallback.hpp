@@ -70,6 +70,8 @@ Q_SIGNALS:
 public Q_SLOTS:
    QString proportionalFont();
    QString fixedWidthFont();
+   void writeStdout(QString output);
+   void writeStderr(QString output);
    void browseUrl(QString url);
 
    QString getOpenFileName(const QString& caption,
@@ -276,6 +278,8 @@ public Q_SLOTS:
    int getProxyPortNumber();
 
    void setProjectDirectory(QString projectDir);
+
+   void consoleLog(QString output);
 
    void signOut();
 
