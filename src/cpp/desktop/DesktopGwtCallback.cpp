@@ -1348,6 +1348,19 @@ void GwtCallback::setEnableSplashScreen(bool enable)
    std::cout << "GwtCallback::setEnableSplashScreen: " << enable << std::endl;
 }
 
+//These two function allow Ctrl+scroll to zoom in/out
+//I belive this is for just the content and not the full windows(menubars)
+//QT seems to work maybe for Electron only
+void GwtCallback::setMousewheelZoomEnabled(bool enabled)
+{
+   std::cout << "GwtCallback::setMousewheelZoomEnabled: " << enabled << std::endl;
+}
+
+void GwtCallback::setMousewheelZoomDebounce(int debounceMs)
+{
+   std::cout << "GwtCallback::setMousewheelZoomDebounce: " << debounceMs  << std::endl;
+}
+
 bool GwtCallback::getEnableAccessibility()
 {
    return options().enableAccessibility();
