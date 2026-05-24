@@ -1731,6 +1731,12 @@ void GwtCallback::showSplashScreen()
    std::cout << "GwtCallback::showSplashScreen:" << std::endl;
 }
 
+//loads a new window from whats-new/$flower_name/index.html
+void GwtCallback::showWhatsNew()
+{
+   std::cout << "showWhatsNew" << std::endl;
+}
+
 //used for drag and drop files doesn't curently work it just returns '{}'
 //possibly something wrong in QT
 QString GwtCallback::getPathForFile(QJsonValue jsonString)

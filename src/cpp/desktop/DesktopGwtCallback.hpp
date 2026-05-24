@@ -295,6 +295,7 @@ public Q_SLOTS:
    void signOut();
 
    void showSplashScreen();
+   void showWhatsNew();
 
    QString getPathForFile(QJsonValue jsonString);
 
