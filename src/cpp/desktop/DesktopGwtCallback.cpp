@@ -1368,6 +1368,12 @@ void GwtCallback::setClipboardMonitoring(bool monitoring)
    options().setClipboardMonitoring(monitoring);
 }
 
+//Used for multiline selection for Electron
+void GwtCallback::notifyAltMouseDown()
+{
+   std::cout << "GwtCallback::notifyAltMouseDown: " << std::endl;
+}
+
 bool GwtCallback::getIgnoreGpuExclusionList()
 {
    return options().ignoreGpuExclusionList();

@@ -211,6 +211,8 @@ public Q_SLOTS:
    bool getClipboardMonitoring();
    void setClipboardMonitoring(bool monitoring);
    
+   void notifyAltMouseDown();
+
    bool getIgnoreGpuExclusionList();
    void setIgnoreGpuExclusionList(bool ignore);
    
