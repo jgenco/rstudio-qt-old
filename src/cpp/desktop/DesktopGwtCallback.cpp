@@ -1645,6 +1645,13 @@ int GwtCallback::getProxyPortNumber()
    return pMainWindow_->getJobLauncher()->getProxyPortNumber();
 }
 
+//When starting a new Project this is called
+//This is needed or else RStudio breaks
+void GwtCallback::setProjectDirectory(QString projectDir)
+{
+   std::cout << "GwtCallback::setProjectDirectory:" << projectDir.toStdString() << std::endl;
+}
+
 void GwtCallback::signOut()
 {
    // set the currently connected session server as a pending reload

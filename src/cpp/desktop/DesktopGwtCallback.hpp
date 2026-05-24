@@ -275,6 +275,8 @@ public Q_SLOTS:
    void validateJobsConfig();
    int getProxyPortNumber();
 
+   void setProjectDirectory(QString projectDir);
+
    void signOut();
 
 private:
