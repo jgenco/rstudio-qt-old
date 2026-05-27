@@ -93,6 +93,8 @@ public Q_SLOTS:
                                 const QString& dir,
                                 bool focusOwner);
 
+   QString getUserHomePath();
+
    void onClipboardSelectionChanged();
 
    void undo();

@@ -350,6 +350,13 @@ QString GwtCallback::getExistingDirectory(const QString& caption,
 
 #endif
 
+QString GwtCallback::getUserHomePath()
+{
+   QString homeDir = QString::fromUtf8(core::system::getenv("HOME"));
+   std::cout << "GwtCallback::getUserHomePath:" << homeDir.toStdString() << std::endl;
+   return( homeDir );
+}
+
 void GwtCallback::onClipboardSelectionChanged()
 {
 #ifdef Q_OS_LINUX
