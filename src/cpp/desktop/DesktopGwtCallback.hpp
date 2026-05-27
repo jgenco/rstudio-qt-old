@@ -137,6 +137,8 @@ public Q_SLOTS:
    void prepareForNamedWindow(QString name, bool allowExternalNavigate,
                               bool showToolbar);
 
+   void setNumGwtModalsShowing(int gwtModalsShowing);
+
    // coordinates are relative to entire containing web page
    void copyPageRegionToClipboard(int left, int top, int width, int height);
    void copyImageAtXYToClipboard(int x, int y);

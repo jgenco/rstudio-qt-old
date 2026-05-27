@@ -751,6 +751,13 @@ void GwtCallback::prepareForNamedWindow(QString name,
                 PendingWindow(name, allowExternalNavigate, showDesktopToolbar));
 }
 
+//Disables the Menu when when modal window(s) are open
+//seems to be electron specific
+void GwtCallback::setNumGwtModalsShowing(int gwtModalsShowing)
+{
+   std::cout << "GwtCallback::setNumGwtModalsShowing:" << gwtModalsShowing << std::endl;
+ 
+}
 void GwtCallback::activateSatelliteWindow(QString name)
 {
    pOwner_->webPage()->activateWindow(name);
