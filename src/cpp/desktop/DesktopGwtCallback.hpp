@@ -211,6 +211,8 @@ public Q_SLOTS:
 
    void setAutohideMenubar(bool enable);
 
+   void setDisableRendererAccessibility(bool disable);
+
    void setMousewheelZoomEnabled(bool enabled);
    void setMousewheelZoomDebounce(int debounceMs);
 

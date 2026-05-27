@@ -1373,6 +1373,12 @@ void GwtCallback::setAutohideMenubar(bool enable)
    std::cout << "GwtCallback::setAutohideMenubar: " << enable << std::endl;
 }
 
+//This appears to be for Electron
+void GwtCallback::setDisableRendererAccessibility(bool disable)
+{
+   std::cout << "GwtCallback::setDisableRendererAccessibility: " << disable << std::endl;
+}
+
 //These two function allow Ctrl+scroll to zoom in/out
 //I belive this is for just the content and not the full windows(menubars)
 //QT seems to work maybe for Electron only
