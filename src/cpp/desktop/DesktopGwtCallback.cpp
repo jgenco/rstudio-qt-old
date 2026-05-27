@@ -1732,6 +1732,12 @@ void GwtCallback::setProjectDirectory(QString projectDir)
    std::cout << "GwtCallback::setProjectDirectory:" << projectDir.toStdString() << std::endl;
 }
 
+//Electron Mac
+void GwtCallback::openFile(QString file)
+{
+   std::cout << "GwtCallback::openFile:" << file.toStdString() << std::endl;
+}
+
 //I think this function is for testing
 void GwtCallback::consoleLog(QString output)
 {

@@ -297,6 +297,8 @@ public Q_SLOTS:
 
    void setProjectDirectory(QString projectDir);
 
+   void openFile(QString file);
+
    void consoleLog(QString output);
 
    void signOut();
