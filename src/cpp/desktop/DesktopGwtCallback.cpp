@@ -763,6 +763,12 @@ void GwtCallback::copyPageRegionToClipboard(int left, int top, int width, int he
    QApplication::clipboard()->setPixmap(pixmap);
 }
 
+//copies the <IMG> at (x,y) and copies to clipboard
+void GwtCallback::copyImageAtXYToClipboard(int x, int y)
+{
+   std::cout << "GwtCallback::copyImageAtXYToClipboard:" << x << "x" << y << std::endl;
+}
+
 void GwtCallback::exportPageRegionToFile(QString targetPath,
                                          QString format,
                                          int left,

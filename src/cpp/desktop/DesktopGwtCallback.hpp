@@ -137,6 +137,7 @@ public Q_SLOTS:
 
    // coordinates are relative to entire containing web page
    void copyPageRegionToClipboard(int left, int top, int width, int height);
+   void copyImageAtXYToClipboard(int x, int y);
    void exportPageRegionToFile(QString targetPath,
                                QString format,
                                int left,
