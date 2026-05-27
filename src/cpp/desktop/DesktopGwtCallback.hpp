@@ -302,6 +302,8 @@ public Q_SLOTS:
    void showSplashScreen();
    void showWhatsNew();
 
+   void detectRosetta();
+
    QString getPathForFile(QJsonValue jsonString);
 
 private:

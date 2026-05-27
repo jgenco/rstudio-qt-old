@@ -1756,6 +1756,12 @@ void GwtCallback::showWhatsNew()
    std::cout << "showWhatsNew" << std::endl;
 }
 
+// Mac Rosetta
+void GwtCallback::detectRosetta()
+{
+   std::cout << "GwtCallback::detectRosetta" << std::endl;
+}
+
 //used for drag and drop files doesn't curently work it just returns '{}'
 //possibly something wrong in QT
 QString GwtCallback::getPathForFile(QJsonValue jsonString)
