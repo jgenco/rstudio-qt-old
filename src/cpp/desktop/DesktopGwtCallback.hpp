@@ -257,6 +257,8 @@ public Q_SLOTS:
 
    QString getScrollingCompensationType();
 
+   bool allowNavigation(QString url);
+
    bool isMacOS();
    bool isCentOS();
 

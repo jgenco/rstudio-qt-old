@@ -1514,6 +1514,14 @@ void GwtCallback::reloadViewerZoomWindow(QString url)
       pBrowser->webView()->setUrl(url);
 }
 
+//Whether we can goto an url
+//this appears to be an Electron's version of QT's DesktopWebPage.cpp
+bool GwtCallback::allowNavigation(QString url)
+{
+   std::cout << "GwtCallback::allowNavigation: " << url.toStdString() << std::endl;
+   return false;
+}
+
 bool GwtCallback::isMacOS()
 {
    return desktop::isMacOS();
