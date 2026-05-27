@@ -1367,6 +1367,12 @@ void GwtCallback::setEnableSplashScreen(bool enable)
    std::cout << "GwtCallback::setEnableSplashScreen: " << enable << std::endl;
 }
 
+//Hides the menu bar until the Alt button is pressed
+void GwtCallback::setAutohideMenubar(bool enable)
+{
+   std::cout << "GwtCallback::setAutohideMenubar: " << enable << std::endl;
+}
+
 //These two function allow Ctrl+scroll to zoom in/out
 //I belive this is for just the content and not the full windows(menubars)
 //QT seems to work maybe for Electron only

@@ -209,6 +209,8 @@ public Q_SLOTS:
    bool getEnableSplashScreen();
    void setEnableSplashScreen(bool enable);
 
+   void setAutohideMenubar(bool enable);
+
    void setMousewheelZoomEnabled(bool enabled);
    void setMousewheelZoomDebounce(int debounceMs);
 
