@@ -1744,6 +1744,12 @@ void GwtCallback::signOut()
    }
 }
 
+QString GwtCallback::getStartupErrorInfo(QString varName)
+{
+   std::cout << "GwtCallback::getStartupErrorInfo:" << varName.toStdString()<< std::endl;
+   return QString();
+}
+
 //Electron has a little splash screen on load
 void GwtCallback::showSplashScreen()
 {

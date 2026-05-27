@@ -299,6 +299,8 @@ public Q_SLOTS:
 
    void signOut();
 
+   QString getStartupErrorInfo(QString varName);
+
    void showSplashScreen();
    void showWhatsNew();
 
