@@ -1599,6 +1599,11 @@ void GwtCallback::onSessionQuit()
    sessionQuit();
 }
 
+void GwtCallback::crashDesktopApplication()
+{
+   std::cout << "GwtCallback::crashDesktopApplication" << std::endl;
+}
+
 QJsonObject GwtCallback::getSessionServer()
 {
    if (pMainWindow_->getRemoteDesktopSessionLauncher() != nullptr)

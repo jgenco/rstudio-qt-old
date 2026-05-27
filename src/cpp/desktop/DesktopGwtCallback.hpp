@@ -273,6 +273,8 @@ public Q_SLOTS:
 
    void onSessionQuit();
 
+   void crashDesktopApplication();
+
    QJsonObject getSessionServer();
    QJsonArray getSessionServers();
    void reconnectToSessionServer(const QJsonValue& sessionServerJson);
